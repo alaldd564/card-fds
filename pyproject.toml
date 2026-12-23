@@ -3,10 +3,18 @@ name = "fds"
 version = "0.1.0"
 description = "카드 이상거래탐지 사이드 프로젝트"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "duckdb>=1.1",
+    "lightgbm>=4.5",
+    "numpy>=2",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8"]
+data = ["faker==13.12.0"]
+report = ["matplotlib>=3.9"]
 
 [build-system]
 requires = ["hatchling"]
@@ -23,3 +31,6 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv]
+default-groups = ["dev", "data", "report"]
