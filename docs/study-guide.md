@@ -17,3 +17,11 @@
 3. 성별과 나이를 모델에서 뺀 이유는?
 
 답: [데이터](data.md)
+
+## 3. 분할과 피처
+
+1. 데이터를 무작위로 나누면 무엇이 문제인가?
+2. `RANGE BETWEEN INTERVAL 30 DAY PRECEDING AND INTERVAL 1 SECOND PRECEDING`을 한국어로 읽어 보자. `ROWS`를 쓰면 무엇이 달라지나?
+3. 학습 코드와 API가 피처를 따로 계산하면 어떤 사고가 나나?
+
+답: [분할과 피처](split-and-features.md)
