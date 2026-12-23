@@ -33,6 +33,10 @@ MIXED_DAYS = """
     )
     SELECT count(*), count(*) FILTER (fraud < n) FROM days WHERE fraud > 0"""
 
+MISSING_MONTHS = """
+    WITH seen AS (SELECT DISTINCT date_trunc('month', ts) AS m, category FROM transactions)
+    SELECT count(DISTINCT m) * count(DISTINCT category) - count(*) FROM seen"""
+
 
 def table(df: pd.DataFrame) -> str:
     rows = [df.columns, ["---"] * len(df.columns), *df.astype(str).itertuples(index=False)]
@@ -66,6 +70,7 @@ def main() -> None:
     with duckdb.connect(str(DB), read_only=True) as con:
         summary, hourly, category = (con.sql(q).df() for q in (SUMMARY, HOURLY, CATEGORY))
         summary["시작"], summary["끝"] = summary["시작"].dt.date, summary["끝"].dt.date
+        missing = con.execute(MISSING_MONTHS).fetchone()[0]
         fraud_days, mixed_days = con.execute(MIXED_DAYS).fetchone()
     hourly_chart(hourly)
     (REPORTS / "eda.md").write_text(
@@ -86,6 +91,8 @@ def main() -> None:
 ## 업종과 금액
 
 {table(category)}
+
+거래가 한 건도 없는 월-업종 조합은 {missing}개다. 0이 아니면 업종이 특정 기간에 몰려 있다는 뜻이다.
 
 ## 카드별 하루
 
