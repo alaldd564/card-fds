@@ -14,7 +14,7 @@
 - [x] **Phase 6: 오경보 분석과 경보 기준** - 비용으로 경보 기준을 정하고 틀린 사례를 이해한다
 - [x] **Phase 7: API와 Docker** - 거래를 넣으면 점수와 사유가 나오는 API를 띄운다
 - [x] **Phase 8: Next.js 화면** - 심사 담당자가 쓸 완성도 있는 화면을 만든다
-- [ ] **Phase 9: README와 포트폴리오** - 처음 보는 사람이 이해하고 실행할 수 있게 정리한다
+- [x] **Phase 9: README와 포트폴리오** - 처음 보는 사람이 이해하고 실행할 수 있게 정리한다
 
 ## Phase Details
 
@@ -136,4 +136,4 @@
 | 6. 오경보 분석과 경보 기준 | 1/1 | Complete | 2026-12-23 |
 | 7. API와 Docker | 1/1 | Complete | 2026-12-23 |
 | 8. Next.js 화면 | 1/1 | Complete | 2026-12-23 |
-| 9. README와 포트폴리오 | 0/TBD | Not started | - |
+| 9. README와 포트폴리오 | 1/1 | Complete | 2026-12-23 |
