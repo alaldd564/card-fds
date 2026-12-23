@@ -33,9 +33,9 @@
 
 ### 오경보 분석
 
-- [ ] **ALRT-01**: 검증 데이터의 총비용으로 경보 기준값을 정하고 테스트 데이터에서 한 번만 평가한다
-- [ ] **ALRT-02**: 오경보와 놓친 사기를 유형별로 나눈 분석을 볼 수 있다
-- [ ] **ALRT-03**: 거래마다 위험 점수에 크게 기여한 사유를 보여준다
+- [x] **ALRT-01**: 검증 데이터의 총비용으로 경보 기준값을 정하고 테스트 데이터에서 한 번만 평가한다
+- [x] **ALRT-02**: 오경보와 놓친 사기를 유형별로 나눈 분석을 볼 수 있다
+- [x] **ALRT-03**: 거래마다 위험 점수에 크게 기여한 사유를 보여준다
 
 ### 서비스
 
@@ -84,9 +84,9 @@
 | BASE-01 | Phase 4 | Complete |
 | MODL-01 | Phase 5 | Complete |
 | MODL-02 | Phase 5 | Complete |
-| ALRT-01 | Phase 6 | Pending |
-| ALRT-02 | Phase 6 | Pending |
-| ALRT-03 | Phase 6 | Pending |
+| ALRT-01 | Phase 6 | Complete |
+| ALRT-02 | Phase 6 | Complete |
+| ALRT-03 | Phase 6 | Complete |
 | SERV-01 | Phase 7 | Pending |
 | SERV-02 | Phase 7 | Pending |
 | SERV-03 | Phase 7 | Pending |
