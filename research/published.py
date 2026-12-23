@@ -1,6 +1,6 @@
 """Kaggle에 배포된 Sparkov 파일에서 규칙을 세고, 보정하면 점수가 얼마나 달라지는지 본다.
 
-실행: PYTHONPATH=research python research/kaggle.py DIR
+실행: PYTHONPATH=research python research/published.py DIR
 DIR에는 fraudTrain.csv와 fraudTest.csv가 있어야 한다. 설계는 research/PROTOCOL.md를 따른다.
 """
 
@@ -12,7 +12,6 @@ import duckdb
 import numpy as np
 import pandas as pd
 from matrix import FAST, FEATURE_SETS, evaluate, filled, frauds_after_legit
-from sklearn.metrics import average_precision_score
 from worlds import FRAUD_DAYS, REPAIR, audit
 
 from fds.baselines import make_logistic
@@ -80,20 +79,33 @@ def fit(model_name: str, df: pd.DataFrame, features: list[str]):
     return lambda x: model.predict_proba(filled(x, features))[:, 1]
 
 
+class Ranked:
+    """점수 순서로 한 번만 정렬해 두고, 거래 가중치를 바꿔 가며 PR-AUC를 구한다."""
+
+    def __init__(self, y: np.ndarray, score: np.ndarray) -> None:
+        self.order = np.argsort(-score, kind="stable")
+        self.y, ranked = y[self.order], score[self.order]
+        # 점수가 같은 거래는 한 묶음이므로 묶음 끝의 누적값을 쓴다
+        self.end = np.append(np.flatnonzero(np.diff(ranked)), len(ranked) - 1)
+
+    def pr_auc(self, weight: np.ndarray) -> float:
+        weight = weight[self.order].astype(float)
+        hit = np.cumsum(weight * self.y)[self.end]
+        seen = np.cumsum(weight)[self.end]
+        precision = np.divide(hit, seen, out=np.zeros_like(hit), where=seen > 0)
+        return float((np.diff(hit, prepend=0) * precision).sum() / hit[-1])
+
+
 def bootstrap(tests: dict[str, pd.DataFrame], scores: dict[str, np.ndarray]) -> dict:
     """카드를 다시 뽑아 두 시험의 PR-AUC 차이 구간을 구한다. 두 시험에 같은 카드를 쓴다."""
     cards = np.unique(np.concatenate([df["card_id"].unique() for df in tests.values()]))
     codes = {w: np.searchsorted(cards, df["card_id"].to_numpy()) for w, df in tests.items()}
+    ranked = {w: Ranked(tests[w]["is_fraud"].to_numpy(), scores[w]) for w in WORLDS}
     rng = np.random.default_rng(0)
     gaps = []
     for _ in range(DRAWS):
         weight = np.bincount(rng.integers(len(cards), size=len(cards)), minlength=len(cards))
-        ap = {
-            w: average_precision_score(
-                tests[w]["is_fraud"], scores[w], sample_weight=weight[codes[w]]
-            )
-            for w in WORLDS
-        }
+        ap = {w: ranked[w].pr_auc(weight[codes[w]]) for w in WORLDS}
         gaps.append(ap["removed"] - ap["repaired"])
     low, high = np.quantile(gaps, [0.025, 0.975])
     return {"low": low, "high": high}
