@@ -4,10 +4,10 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 import { getMeta } from "@/lib/api";
-import { formatRisk } from "@/lib/format";
 import { useResource } from "@/lib/use-resource";
 
 import { Failure } from "./failure";
+import { Guide } from "./guide";
 import { Queue } from "./queue";
 import { ScoreForm } from "./score-form";
 import { TransactionView } from "./transaction-view";
@@ -54,7 +54,6 @@ export function ReviewDesk() {
     );
   }
 
-  const { threshold, missed_fraud_cost, false_alarm_cost } = meta.data;
   return (
     <div className="desk" data-open={selected !== null}>
       <header className="masthead">
@@ -73,18 +72,7 @@ export function ReviewDesk() {
             목록으로
           </button>
         )}
-        {selected === null && (
-          <div className="blank">
-            <h2>왼쪽에서 거래를 고르세요</h2>
-            <p>
-              사기일 확률이 {formatRisk(threshold)}를 넘으면 경보가 울립니다. 놓친 사기의 손실(
-              {missed_fraud_cost.toLocaleString("ko-KR")}원)을 오경보 확인 비용(
-              {false_alarm_cost.toLocaleString("ko-KR")}원)의{" "}
-              {Math.round(missed_fraud_cost / false_alarm_cost)}배로 가정해서 기준이 낮습니다.
-            </p>
-            <p>목록에서 위아래 방향키로 거래를 옮겨 다닐 수 있습니다.</p>
-          </div>
-        )}
+        {selected === null && <Guide meta={meta.data} />}
         {selected === NEW && <ScoreForm meta={meta.data} />}
         {selected !== null && selected !== NEW && <TransactionView key={selected} id={selected} />}
       </main>
