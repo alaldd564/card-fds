@@ -62,6 +62,12 @@ export function MonthMap({ current, history }: Props) {
               {size.toLocaleString("en-US")}
             </li>
           ))}
+          {history.some((item) => item.alert) && (
+            <li>
+              <span className="dot alert" style={{ width: diameter(100), height: diameter(100) }} />
+              지난 경보
+            </li>
+          )}
         </ul>
       </figcaption>
       <p className="hidden">
@@ -85,7 +91,7 @@ export function MonthMap({ current, history }: Props) {
           {bySize.map((item) => (
             <span
               key={item.tx_id}
-              className={item === active ? "dot active" : "dot"}
+              className={`dot${item.alert ? " alert" : ""}${item === active ? " active" : ""}`}
               style={place(item)}
             />
           ))}
@@ -99,6 +105,7 @@ export function MonthMap({ current, history }: Props) {
               <strong>{formatMoney(active.amount)}</strong> {active.merchant}
               <br />
               {formatTime(active.ts)}, {active.category_name}
+              {active.alert && ", 경보"}
             </span>
           )}
         </div>

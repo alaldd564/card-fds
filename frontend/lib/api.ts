@@ -15,7 +15,10 @@ export type Transaction = {
 export type HistoryItem = Pick<
   Transaction,
   "tx_id" | "ts" | "amount" | "category_name" | "merchant"
->;
+> & {
+  // 심사 기간 전의 거래는 점수가 없어 null이다
+  alert: boolean | null;
+};
 
 export type Detail = Transaction & {
   threshold: number;
@@ -28,6 +31,7 @@ export type Meta = {
   threshold: number;
   missed_fraud_cost: number;
   false_alarm_cost: number;
+  validation: { start: string; end: string; frauds: number; caught: number; alerts: number };
   total: number;
   alerts: number;
   cards: string[];
