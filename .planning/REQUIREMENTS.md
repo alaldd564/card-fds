@@ -28,8 +28,8 @@
 
 ### 모델
 
-- [ ] **MODL-01**: LightGBM을 baseline과 같은 분할, 같은 지표로 비교한다
-- [ ] **MODL-02**: 피처 하나씩 제거하기와 라벨 섞기로 누수를 점검한 결과를 볼 수 있다
+- [x] **MODL-01**: LightGBM을 baseline과 같은 분할, 같은 지표로 비교한다
+- [x] **MODL-02**: 피처 하나씩 제거하기와 라벨 섞기로 누수를 점검한 결과를 볼 수 있다
 
 ### 오경보 분석
 
@@ -82,8 +82,8 @@
 | FEAT-02 | Phase 3 | Complete |
 | FEAT-03 | Phase 3 | Complete |
 | BASE-01 | Phase 4 | Complete |
-| MODL-01 | Phase 5 | Pending |
-| MODL-02 | Phase 5 | Pending |
+| MODL-01 | Phase 5 | Complete |
+| MODL-02 | Phase 5 | Complete |
 | ALRT-01 | Phase 6 | Pending |
 | ALRT-02 | Phase 6 | Pending |
 | ALRT-03 | Phase 6 | Pending |
