@@ -39,9 +39,9 @@
 
 ### 서비스
 
-- [ ] **SERV-01**: 거래 한 건을 API로 보내면 위험 점수, 경보 여부, 의심 사유를 받는다
+- [x] **SERV-01**: 거래 한 건을 API로 보내면 위험 점수, 경보 여부, 의심 사유를 받는다
 - [ ] **SERV-02**: Docker 명령 하나로 API가 뜬다
-- [ ] **SERV-03**: PR마다 lint와 테스트가 자동으로 돈다
+- [x] **SERV-03**: PR마다 lint와 테스트가 자동으로 돈다
 
 ### 화면
 
@@ -87,9 +87,9 @@
 | ALRT-01 | Phase 6 | Complete |
 | ALRT-02 | Phase 6 | Complete |
 | ALRT-03 | Phase 6 | Complete |
-| SERV-01 | Phase 7 | Pending |
+| SERV-01 | Phase 7 | Complete |
 | SERV-02 | Phase 7 | Pending |
-| SERV-03 | Phase 7 | Pending |
+| SERV-03 | Phase 7 | Complete |
 | UI-01 | Phase 8 | Pending |
 | UI-02 | Phase 8 | Pending |
 | UI-03 | Phase 8 | Pending |
