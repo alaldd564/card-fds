@@ -9,7 +9,7 @@
 - [x] **Phase 1: 문제 정의와 평가 기준** - 무엇을 막고 무엇을 비용으로 볼지 숫자로 정한다
 - [x] **Phase 2: 데이터 선택과 EDA** - 쓸 수 있는 데이터를 확정하고 상태를 이해한다
 - [x] **Phase 3: 분할 설계와 SQL 피처** - 미래 정보가 섞이지 않는 학습 데이터를 만든다
-- [ ] **Phase 4: Baseline** - 모델이 넘어야 할 기준선을 만든다
+- [x] **Phase 4: Baseline** - 모델이 넘어야 할 기준선을 만든다
 - [ ] **Phase 5: 모델** - baseline보다 나은지 같은 조건에서 확인한다
 - [ ] **Phase 6: 오경보 분석과 경보 기준** - 비용으로 경보 기준을 정하고 틀린 사례를 이해한다
 - [ ] **Phase 7: API와 Docker** - 거래를 넣으면 점수와 사유가 나오는 API를 띄운다
@@ -131,7 +131,7 @@
 | 1. 문제 정의와 평가 기준 | 1/1 | Complete | 2026-12-23 |
 | 2. 데이터 선택과 EDA | 1/1 | Complete | 2026-12-23 |
 | 3. 분할 설계와 SQL 피처 | 1/1 | Complete | 2026-12-23 |
-| 4. Baseline | 0/TBD | Not started | - |
+| 4. Baseline | 1/1 | Complete | 2026-12-23 |
 | 5. 모델 | 0/TBD | Not started | - |
 | 6. 오경보 분석과 경보 기준 | 0/TBD | Not started | - |
 | 7. API와 Docker | 0/TBD | Not started | - |
