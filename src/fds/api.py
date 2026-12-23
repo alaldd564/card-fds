@@ -28,7 +28,7 @@ def _in_demo_period(value: datetime) -> datetime:
 
 
 class ScoreRequest(BaseModel):
-    card_id: str = Field(examples=["C0001"])
+    card_id: str = Field(examples=["C0005"])
     ts: Annotated[datetime, AfterValidator(_in_demo_period)] = Field(
         examples=["2025-12-30T23:40:00"]
     )
