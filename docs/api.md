@@ -5,9 +5,9 @@ FastAPI로 만들었다. 실행하면 `http://127.0.0.1:8000/docs`에서 직접 
 | 주소 | 하는 일 |
 |------|---------|
 | `GET /health` | 서버가 살아 있는지 확인 |
-| `GET /meta` | 모델 버전, 경보 기준, 비용 가정, 카드 목록, 업종 이름 |
+| `GET /meta` | 모델 버전, 경보 기준, 비용 가정, 검증 구간 결과, 카드 목록, 업종 이름 |
 | `GET /transactions` | 심사 대기열. `alert`, `card_id`, `sort`(`recent`, `score`), `limit`, `offset` |
-| `GET /transactions/{tx_id}` | 거래 하나의 의심 사유와 그 카드의 직전 30일 거래 |
+| `GET /transactions/{tx_id}` | 거래 하나의 의심 사유와 그 카드의 직전 30일 거래. 지난 거래의 `alert`는 경보였는지를 뜻하고, 심사 기간(12월 18일부터) 전이면 `null`이다 |
 | `POST /score` | 새 거래 한 건을 평가. 저장하지 않는다 |
 
 ```bash

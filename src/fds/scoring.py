@@ -41,6 +41,7 @@ class Scorer:
         queue["alert"] = queue["score"] >= self.threshold
         queue["merchant"] = queue["tx_id"].map(self.history.set_index("tx_id")["merchant"])
         self.queue = queue.sort_values(["ts", "tx_id"], ascending=False).reset_index(drop=True)
+        self.alerts = dict(zip(queue["tx_id"], queue["alert"].map(bool), strict=True))
 
     def reasons(self, features: pd.DataFrame) -> list[dict]:
         return top_reasons(self.booster, features)[0]
