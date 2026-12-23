@@ -43,3 +43,14 @@ def test_negative_counts_and_empty_data_are_rejected():
 def test_negative_cost_is_rejected():
     with pytest.raises(ValueError):
         CostAssumption(missed_fraud=-1, false_alarm=1)
+
+
+def test_cheaper_model_can_have_lower_recall():
+    # docs/problem-definition.md의 모델 A와 B
+    cost = CostAssumption(missed_fraud=300_000, false_alarm=5_000)
+    a = evaluate(ConfusionMatrix(tp=80, fp=999, fn=20, tn=98_901), cost)
+    b = evaluate(ConfusionMatrix(tp=90, fp=2_997, fn=10, tn=96_903), cost)
+    assert a.total_cost == 10_995_000
+    assert b.total_cost == 17_985_000
+    assert a.recall < b.recall
+    assert a.precision == pytest.approx(0.074, abs=0.001)
