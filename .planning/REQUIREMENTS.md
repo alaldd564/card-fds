@@ -18,9 +18,9 @@
 
 ### 분할과 피처
 
-- [ ] **FEAT-01**: 학습, 검증, 테스트를 시간 순서로 나누고 기간이 겹치지 않음을 테스트로 확인한다
-- [ ] **FEAT-02**: 카드별 과거 거래 피처를 SQL로 만든다
-- [ ] **FEAT-03**: 미래 거래를 바꿔도 과거 피처가 변하지 않음을 테스트로 확인한다
+- [x] **FEAT-01**: 학습, 검증, 테스트를 시간 순서로 나누고 기간이 겹치지 않음을 테스트로 확인한다
+- [x] **FEAT-02**: 카드별 과거 거래 피처를 SQL로 만든다
+- [x] **FEAT-03**: 미래 거래를 바꿔도 과거 피처가 변하지 않음을 테스트로 확인한다
 
 ### Baseline
 
@@ -78,9 +78,9 @@
 | DATA-01 | Phase 2 | Complete |
 | DATA-02 | Phase 2 | Complete |
 | DATA-03 | Phase 2 | Complete |
-| FEAT-01 | Phase 3 | Pending |
-| FEAT-02 | Phase 3 | Pending |
-| FEAT-03 | Phase 3 | Pending |
+| FEAT-01 | Phase 3 | Complete |
+| FEAT-02 | Phase 3 | Complete |
+| FEAT-03 | Phase 3 | Complete |
 | BASE-01 | Phase 4 | Pending |
 | MODL-01 | Phase 5 | Pending |
 | MODL-02 | Phase 5 | Pending |
