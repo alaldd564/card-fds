@@ -11,7 +11,7 @@
 - [x] **Phase 3: 분할 설계와 SQL 피처** - 미래 정보가 섞이지 않는 학습 데이터를 만든다
 - [x] **Phase 4: Baseline** - 모델이 넘어야 할 기준선을 만든다
 - [x] **Phase 5: 모델** - baseline보다 나은지 같은 조건에서 확인한다
-- [ ] **Phase 6: 오경보 분석과 경보 기준** - 비용으로 경보 기준을 정하고 틀린 사례를 이해한다
+- [x] **Phase 6: 오경보 분석과 경보 기준** - 비용으로 경보 기준을 정하고 틀린 사례를 이해한다
 - [ ] **Phase 7: API와 Docker** - 거래를 넣으면 점수와 사유가 나오는 API를 띄운다
 - [ ] **Phase 8: Next.js 화면** - 심사 담당자가 쓸 완성도 있는 화면을 만든다
 - [ ] **Phase 9: README와 포트폴리오** - 처음 보는 사람이 이해하고 실행할 수 있게 정리한다
@@ -133,7 +133,7 @@
 | 3. 분할 설계와 SQL 피처 | 1/1 | Complete | 2026-12-23 |
 | 4. Baseline | 1/1 | Complete | 2026-12-23 |
 | 5. 모델 | 1/1 | Complete | 2026-12-23 |
-| 6. 오경보 분석과 경보 기준 | 0/TBD | Not started | - |
+| 6. 오경보 분석과 경보 기준 | 1/1 | Complete | 2026-12-23 |
 | 7. API와 Docker | 0/TBD | Not started | - |
 | 8. Next.js 화면 | 0/TBD | Not started | - |
 | 9. README와 포트폴리오 | 0/TBD | Not started | - |
