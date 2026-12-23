@@ -6,7 +6,7 @@
 # 데이터와 모델 산출물 (라이선스와 용량 때문에 커밋하지 않음)
 /data/
 /artifacts/
-*.duckdb
+*.duckdb*
 
 # Python
 __pycache__/
