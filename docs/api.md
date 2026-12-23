@@ -12,7 +12,7 @@ FastAPI로 만들었다. 실행하면 `http://127.0.0.1:8000/docs`에서 직접 
 
 ```bash
 curl -X POST http://127.0.0.1:8000/score -H 'content-type: application/json' \
-  -d '{"card_id": "C0001", "ts": "2025-12-30T23:40:00", "amount": 980.5, "category": "shopping_net"}'
+  -d '{"card_id": "C0005", "ts": "2025-12-30T23:40:00", "amount": 980.5, "category": "shopping_net"}'
 ```
 
 ## 학습 때와 같은 피처를 쓴다
