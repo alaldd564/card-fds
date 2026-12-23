@@ -63,19 +63,19 @@ def _seed_everything(seed: int) -> None:
     Faker.seed(seed)
 
 
-def _customers(count: int, seed: int) -> None:
+def _customers(count: int, seed: int, out: Path) -> None:
     from datagen_customer import main
 
     _seed_everything(seed)
-    main(count, seed, Path("profiles/main_config.json"), RAW / "customers.csv")
+    main(count, seed, Path("profiles/main_config.json"), out / "customers.csv")
 
 
-def _transactions(job: tuple[int, str, datetime, datetime]) -> str:
-    seed, profile, start, end = job
+def _transactions(job: tuple[int, str, datetime, datetime, Path]) -> str:
+    seed, profile, start, end, out = job
     from datagen_transaction import main
 
     _seed_everything(seed)
-    main(RAW / "customers.csv", Path("profiles") / profile, start, end, RAW / f"tx_{profile}.csv")
+    main(out / "customers.csv", Path("profiles") / profile, start, end, out / f"tx_{profile}.csv")
     return profile
 
 
@@ -86,24 +86,26 @@ def main() -> None:
     parser.add_argument("--start", default="2024-01-01")
     # 생성기는 마지막 7일에 사기를 시작하지 않는다. 일주일 더 만들고 적재할 때 잘라낸다
     parser.add_argument("--end", default="2026-01-07")
+    parser.add_argument("--out", type=Path, default=RAW)
     args = parser.parse_args()
+    out = args.out.resolve()
 
     os.environ["TZ"] = "UTC"
     time.tzset()
     fetch_generator()
-    RAW.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     # 생성기가 상대 경로로 파일을 읽으므로 그 폴더에서 실행한다
     os.chdir(GENERATOR)
     sys.path.insert(0, str(GENERATOR))
 
-    _customers(args.customers, args.seed)
+    _customers(args.customers, args.seed, out)
     profiles = sorted(
         p.name
         for p in Path("profiles").glob("*.json")
         if not p.name.startswith("fraud_") and p.name not in {"main_config.json", "template.json"}
     )
     start, end = datetime.fromisoformat(args.start), datetime.fromisoformat(args.end)
-    jobs = [(args.seed + i, name, start, end) for i, name in enumerate(profiles, start=1)]
+    jobs = [(args.seed + i, name, start, end, out) for i, name in enumerate(profiles, start=1)]
     with get_context("spawn").Pool(initializer=_worker_path, initargs=(str(GENERATOR),)) as pool:
         for name in pool.imap_unordered(_transactions, jobs):
             print("완료:", name)
