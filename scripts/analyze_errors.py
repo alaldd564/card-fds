@@ -1,6 +1,7 @@
 """검증 구간의 오경보와 놓친 사기를 유형별로 나눠 reports/errors.md에 저장한다."""
 
 import json
+from itertools import pairwise
 
 import duckdb
 import lightgbm as lgb
@@ -30,6 +31,33 @@ def by_group(df: pd.DataFrame, key: pd.Series, name: str) -> pd.DataFrame:
         }
     )
     return out.rename_axis(name).reset_index()
+
+
+def calibration(df: pd.DataFrame, threshold: float) -> pd.DataFrame:
+    """예측 확률이 비슷한 거래끼리 묶어 실제 사기 비율과 비교한다."""
+    edges = [0, 0.001, threshold, 0.1, 0.5, 0.9, 0.99, 1]
+    names = [f"{100 * low:.3g}~{100 * high:.3g}%" for low, high in pairwise(edges)]
+    grouped = df.groupby(pd.cut(df["score"], edges, labels=names, right=False), observed=True)
+    return (
+        pd.DataFrame(
+            {
+                "거래": grouped.size(),
+                "예측 평균(%)": (100 * grouped["score"].mean()).round(3),
+                "실제 사기(%)": (100 * grouped["is_fraud"].mean()).round(3),
+            }
+        )
+        .rename_axis("예측 확률")
+        .reset_index()
+    )
+
+
+def follows_legit(df: pd.DataFrame) -> pd.Series:
+    """같은 날 같은 카드의 정상 거래가 먼저 있었는지."""
+    day = df["ts"].dt.normalize()
+    first_legit = (
+        df["ts"].where(df["is_fraud"].eq(0)).groupby([df["card_id"], day]).transform("min")
+    )
+    return first_legit < df["ts"]
 
 
 def main() -> None:
@@ -71,6 +99,12 @@ def main() -> None:
         "금액": by_group(df, amount, "금액"),
         "시간대": by_group(df, night.map({True: "22시~4시", False: "4시~22시"}), "시간대"),
         "카드별 사기 순서": by_group(df[fraud], order[fraud], "순서").drop(columns="오경보"),
+        "같은 날 정상 거래가 먼저 있었나": by_group(
+            df[fraud],
+            follows_legit(df)[fraud].map({True: "있었음", False: "없었음"}),
+            "정상 거래",
+        ).drop(columns="오경보"),
+        "예측 확률과 실제 비율": calibration(df, meta["threshold"]),
         "업종": category.sort_values("오경보", ascending=False),
     }
     body = "\n\n".join(f"## {name}\n\n{table(d)}" for name, d in sections.items())
