@@ -17,15 +17,26 @@ from pathlib import Path
 REPO = "https://github.com/namebrandon/Sparkov_Data_Generation"
 COMMIT = "b5eb45c"
 ROOT = Path(__file__).resolve().parents[1]
-# 원본의 두 버그를 고친다. 자세한 내용은 docs/data.md에 있다
+# 원본의 버그 두 개와 비현실적인 규칙 하나를 고친다. 자세한 내용은 docs/data.md에 있다
 FIXES = [
     # 날짜, 시간대, 업종을 모두 같은 난수로 뽑아 업종이 특정 달에만 나타난다
     (
+        "profile_weights.py",
         "r2[:,j] = np.where(r2[:,1] <= x, x, r2[:,j])",
         "r2[:,j] = np.where(r2[:,i] <= x, x, r2[:,j])",
     ),
     # 금액은 업종 순서로 채우는데 행은 시간대 순서로 정렬해 다른 업종의 금액이 들어간다
-    ("rnds = rnds[rnds[:,5].argsort()]", "rnds = rnds[rnds[:,4].argsort()]"),
+    (
+        "profile_weights.py",
+        "rnds = rnds[rnds[:,5].argsort()]",
+        "rnds = rnds[rnds[:,4].argsort()]",
+    ),
+    # 사기가 난 날의 정상 거래를 지운다. 모델이 "오늘 정상 거래가 있으면 사기가 아니다"를 배운다
+    (
+        "datagen_transaction.py",
+        "if (is_fraud == 0 and t[1] not in fraud_dates) or is_fraud == 1:",
+        "if True:",
+    ),
 ]
 GENERATOR = ROOT / "data" / "generator"
 RAW = ROOT / "data" / "raw"
@@ -35,13 +46,12 @@ def fetch_generator() -> None:
     if not GENERATOR.exists():
         subprocess.run(["git", "clone", "-q", REPO, str(GENERATOR)], check=True)
     subprocess.run(["git", "-C", str(GENERATOR), "checkout", "-q", "-f", COMMIT], check=True)
-    target = GENERATOR / "profile_weights.py"
-    code = target.read_text()
-    for before, after in FIXES:
+    for name, before, after in FIXES:
+        target = GENERATOR / name
+        code = target.read_text()
         if code.count(before) != 1:
             raise RuntimeError(f"고칠 코드를 찾지 못했습니다: {before}")
-        code = code.replace(before, after)
-    target.write_text(code)
+        target.write_text(code.replace(before, after))
 
 
 def _seed_everything(seed: int) -> None:
