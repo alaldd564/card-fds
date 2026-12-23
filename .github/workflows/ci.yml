@@ -47,5 +47,13 @@ jobs:
           curl -fsS http://127.0.0.1:3000/api/score -H 'content-type: application/json' \
             -d '{"card_id": "C0005", "ts": "2025-12-30T23:40:00", "amount": 980.5, "category": "shopping_net"}' \
             | tee /dev/stderr | jq -e '.alert and (.reasons | length > 0)'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: 브라우저로 화면 확인
+        working-directory: frontend
+        run: npm ci && npm run e2e
       - if: failure()
         run: docker compose logs
