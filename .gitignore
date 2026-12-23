@@ -1,0 +1,17 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+
+# 데이터와 모델 산출물 (라이선스와 용량 때문에 커밋하지 않음)
+/data/
+/artifacts/
+*.duckdb
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
