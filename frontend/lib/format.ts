@@ -19,11 +19,17 @@ export function formatTime(ts: string): string {
 
 export const toMillis = (ts: string) => Date.parse(`${ts}Z`);
 
-/** 정렬하지 않은 값의 분위수. 값 사이는 직선으로 잇는다. */
-export function quantile(values: number[], q: number): number {
-  const sorted = [...values].sort((a, b) => a - b);
-  const position = (sorted.length - 1) * q;
-  const low = Math.floor(position);
-  const high = Math.ceil(position);
-  return sorted[low] + (sorted[high] - sorted[low]) * (position - low);
+export const formatDay = (ts: string) => {
+  const [, month, day] = ts.slice(0, 10).split("-").map(Number);
+  return `${month}/${day}`;
+};
+
+export const formatClock = (ts: string) => ts.slice(11, 16);
+
+/** 0~1 확률을 로짓 눈금의 0~100 위치로 옮긴다. 양 끝의 작은 차이도 보이게 하기 위해서다. */
+export function logitPosition(score: number): number {
+  const edge = 0.0001;
+  const clamped = Math.min(1 - edge, Math.max(edge, score));
+  const logit = (p: number) => Math.log(p / (1 - p));
+  return ((logit(clamped) - logit(edge)) / (2 * logit(1 - edge))) * 100;
 }

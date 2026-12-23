@@ -40,7 +40,7 @@ export function ReviewDesk() {
   if (meta.error) {
     return (
       <main className="whole">
-        <h1 className="brand">이상거래 심사</h1>
+        <h1>이상거래 심사</h1>
         <Failure message={meta.error} retry={meta.retry} />
       </main>
     );
@@ -48,7 +48,7 @@ export function ReviewDesk() {
   if (!meta.data) {
     return (
       <main className="whole">
-        <h1 className="brand">이상거래 심사</h1>
+        <h1>이상거래 심사</h1>
         <p role="status">거래를 불러오는 중입니다.</p>
       </main>
     );
@@ -58,8 +58,8 @@ export function ReviewDesk() {
   return (
     <div className="desk" data-open={selected !== null}>
       <header className="masthead">
-        <h1 className="brand">이상거래 심사</h1>
-        <p>합성 데이터로 만든 연습용 화면입니다. 사기 카드를 실제보다 많이 넣었습니다.</p>
+        <h1>이상거래 심사</h1>
+        <p>합성 데이터입니다. 사기 카드를 실제보다 많이 넣었습니다.</p>
         <button type="button" className="button" onClick={() => open(NEW)}>
           거래 직접 입력
         </button>
@@ -75,7 +75,7 @@ export function ReviewDesk() {
         )}
         {selected === null && (
           <div className="blank">
-            <h2>거래를 고르면 의심 사유가 여기에 나옵니다</h2>
+            <h2>왼쪽에서 거래를 고르세요</h2>
             <p>
               사기일 확률이 {formatRisk(threshold)}를 넘으면 경보가 울립니다. 놓친 사기의 손실(
               {missed_fraud_cost.toLocaleString("ko-KR")}원)을 오경보 확인 비용(
