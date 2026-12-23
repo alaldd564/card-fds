@@ -34,8 +34,8 @@ export function ScoreForm({ meta }: { meta: Meta }) {
   }
 
   return (
-    <article className="detail">
-      <h2 className="figure">거래 직접 입력</h2>
+    <article>
+      <h2>거래 직접 입력</h2>
       <p className="lead">
         고른 카드의 지난 거래와 비교해서 확률을 계산합니다. 입력한 거래는 저장하지 않습니다.
       </p>
@@ -90,10 +90,10 @@ export function ScoreForm({ meta }: { meta: Meta }) {
       <div aria-live="polite">
         {state.step === "failed" && <Failure message={state.message} />}
         {state.step === "done" && (
-          <>
+          <div className="result">
             <Verdict result={state.result} />
             <Reasons reasons={state.result.reasons} alert={state.result.alert} />
-          </>
+          </div>
         )}
       </div>
     </article>
