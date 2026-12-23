@@ -25,9 +25,14 @@ PARAMS = {
 }
 
 
-def train(df: pd.DataFrame, features: list[str] = FEATURES, **overrides) -> lgb.LGBMClassifier:
+def train(
+    df: pd.DataFrame,
+    features: list[str] = FEATURES,
+    stop_from: str = EARLY_STOP_FROM,
+    **overrides,
+) -> lgb.LGBMClassifier:
     """클래스 가중치를 쓰지 않아 예측값을 확률로 읽을 수 있다."""
-    recent = df["ts"] >= EARLY_STOP_FROM
+    recent = df["ts"] >= stop_from
     fit, stop = df[~recent], df[recent]
     model = lgb.LGBMClassifier(**{"n_estimators": 2000, **PARAMS, **overrides})
     return model.fit(
