@@ -40,7 +40,7 @@
 ### 서비스
 
 - [x] **SERV-01**: 거래 한 건을 API로 보내면 위험 점수, 경보 여부, 의심 사유를 받는다
-- [ ] **SERV-02**: Docker 명령 하나로 API가 뜬다
+- [x] **SERV-02**: Docker 명령 하나로 API가 뜬다
 - [x] **SERV-03**: PR마다 lint와 테스트가 자동으로 돈다
 
 ### 화면
@@ -48,12 +48,12 @@
 - [x] **UI-01**: 심사 담당자가 Next.js 화면에서 거래를 고르거나 입력해 위험 점수, 경보 여부, 의심 사유를 본다
 - [x] **UI-02**: 불러오는 중, 오류, 결과 없음 상태가 화면에 구분되어 보인다
 - [x] **UI-03**: 데스크톱과 휴대폰 너비에서 깨지지 않고 키보드로 조작할 수 있다
-- [ ] **UI-04**: Docker 명령 하나로 API와 화면이 함께 뜬다
+- [x] **UI-04**: Docker 명령 하나로 API와 화면이 함께 뜬다
 
 ### 포트폴리오
 
-- [ ] **PORT-01**: README만 보고 무엇을 하는지 이해하고 실행할 수 있다
-- [ ] **PORT-02**: Problem, Approach, Result, Limitation, Finance Link 카드가 실제 결과로 채워져 있다
+- [x] **PORT-01**: README만 보고 무엇을 하는지 이해하고 실행할 수 있다
+- [x] **PORT-02**: Problem, Approach, Result, Limitation, Finance Link 카드가 실제 결과로 채워져 있다
 
 ## v2 Requirements
 
@@ -88,14 +88,14 @@
 | ALRT-02 | Phase 6 | Complete |
 | ALRT-03 | Phase 6 | Complete |
 | SERV-01 | Phase 7 | Complete |
-| SERV-02 | Phase 7 | Pending |
+| SERV-02 | Phase 7 | Complete |
 | SERV-03 | Phase 7 | Complete |
 | UI-01 | Phase 8 | Complete |
 | UI-02 | Phase 8 | Complete |
 | UI-03 | Phase 8 | Complete |
-| UI-04 | Phase 8 | Pending |
-| PORT-01 | Phase 9 | Pending |
-| PORT-02 | Phase 9 | Pending |
+| UI-04 | Phase 8 | Complete |
+| PORT-01 | Phase 9 | Complete |
+| PORT-02 | Phase 9 | Complete |
 
 **Coverage:**
 - v1 requirements: 23 total
