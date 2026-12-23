@@ -19,14 +19,32 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run pytest -q
 
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
   docker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker compose up --build --detach --wait --wait-timeout 120
-      - name: 떠 있는 API에 거래 한 건 보내기
+      - run: docker compose up --build --detach --wait --wait-timeout 180
+      - name: 화면 서버를 거쳐 거래 한 건 보내기
         run: |
-          curl -fsS http://127.0.0.1:8000/score -H 'content-type: application/json' \
+          curl -fsS http://127.0.0.1:3000/api/score -H 'content-type: application/json' \
             -d '{"card_id": "C0005", "ts": "2025-12-30T23:40:00", "amount": 980.5, "category": "shopping_net"}' \
             | tee /dev/stderr | jq -e '.alert and (.reasons | length > 0)'
       - if: failure()
