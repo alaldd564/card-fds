@@ -12,9 +12,9 @@
 
 ### 데이터
 
-- [ ] **DATA-01**: 고른 데이터셋의 출처, 라이선스 원문, 선택 이유를 문서에서 확인할 수 있다
-- [ ] **DATA-02**: 명령 하나로 원본 파일을 DuckDB에 적재하고 건수, 결측, 중복을 검사한다
-- [ ] **DATA-03**: 사기 비율과 시간, 금액, 업종별 차이를 EDA 리포트에서 볼 수 있다
+- [x] **DATA-01**: 고른 데이터셋의 출처, 라이선스 원문, 선택 이유를 문서에서 확인할 수 있다
+- [x] **DATA-02**: 명령 하나로 원본 파일을 DuckDB에 적재하고 건수, 결측, 중복을 검사한다
+- [x] **DATA-03**: 사기 비율과 시간, 금액, 업종별 차이를 EDA 리포트에서 볼 수 있다
 
 ### 분할과 피처
 
@@ -75,9 +75,9 @@
 |-------------|-------|--------|
 | PROB-01 | Phase 1 | Complete |
 | PROB-02 | Phase 1 | Complete |
-| DATA-01 | Phase 2 | Pending |
-| DATA-02 | Phase 2 | Pending |
-| DATA-03 | Phase 2 | Pending |
+| DATA-01 | Phase 2 | Complete |
+| DATA-02 | Phase 2 | Complete |
+| DATA-03 | Phase 2 | Complete |
 | FEAT-01 | Phase 3 | Pending |
 | FEAT-02 | Phase 3 | Pending |
 | FEAT-03 | Phase 3 | Pending |
