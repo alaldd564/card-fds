@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "threshold": 0.015664682280622313,
+  "features": [
+    "amount",
+    "hour",
+    "weekday",
+    "amount_vs_card",
+    "amount_vs_category",
+    "tx_count_1h",
+    "tx_count_24h",
+    "amount_sum_24h",
+    "minutes_since_prev",
+    "home_distance_km",
+    "category"
+  ],
+  "cost": {
+    "missed_fraud": 300000,
+    "false_alarm": 5000
+  },
+  "splits": {
+    "train": [
+      "2024-02-01",
+      "2025-07-01"
+    ],
+    "valid": [
+      "2025-07-01",
+      "2025-10-01"
+    ],
+    "test": [
+      "2025-10-01",
+      "2026-01-01"
+    ]
+  },
+  "valid": {
+    "pr_auc": 0.9771043818783698,
+    "threshold": 0.015664682280622313,
+    "recall": 0.9818325434439179,
+    "precision": 0.6511262441068623,
+    "false_alarm_rate": 0.002930203090352328,
+    "accuracy": 0.9969853951363792,
+    "total_cost": 10230000,
+    "tp": 1243,
+    "fp": 666,
+    "fn": 23,
+    "tn": 226622
+  }
+}
