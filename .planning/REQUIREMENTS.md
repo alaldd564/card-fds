@@ -24,7 +24,7 @@
 
 ### Baseline
 
-- [ ] **BASE-01**: 단순 규칙과 로지스틱 회귀의 PR-AUC, 재현율, 오경보율, 총비용을 한 표로 비교한다
+- [x] **BASE-01**: 단순 규칙과 로지스틱 회귀의 PR-AUC, 재현율, 오경보율, 총비용을 한 표로 비교한다
 
 ### 모델
 
@@ -81,7 +81,7 @@
 | FEAT-01 | Phase 3 | Complete |
 | FEAT-02 | Phase 3 | Complete |
 | FEAT-03 | Phase 3 | Complete |
-| BASE-01 | Phase 4 | Pending |
+| BASE-01 | Phase 4 | Complete |
 | MODL-01 | Phase 5 | Pending |
 | MODL-02 | Phase 5 | Pending |
 | ALRT-01 | Phase 6 | Pending |
