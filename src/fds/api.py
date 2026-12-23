@@ -3,7 +3,7 @@
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -74,6 +74,8 @@ class HistoryItem(BaseModel):
     amount: float
     category_name: str
     merchant: str
+    # 심사 기간 전의 거래는 점수를 매기지 않아 비어 있다
+    alert: bool | None
 
 
 class TransactionDetail(TransactionSummary):
@@ -82,11 +84,20 @@ class TransactionDetail(TransactionSummary):
     history: list[HistoryItem]
 
 
+class Validation(BaseModel):
+    start: date
+    end: date
+    frauds: int
+    caught: int
+    alerts: int
+
+
 class Meta(BaseModel):
     model_version: str
     threshold: float
     missed_fraud_cost: float
     false_alarm_cost: float
+    validation: Validation
     total: int
     alerts: int
     cards: list[str]
@@ -124,11 +135,20 @@ def health() -> dict[str, str]:
 @app.get("/meta")
 def meta(request: Request) -> Meta:
     scorer: Scorer = request.app.state.scorer
+    valid = scorer.meta["valid"]
+    start, end = map(date.fromisoformat, scorer.meta["splits"]["valid"])
     return Meta(
         model_version=scorer.meta["version"],
         threshold=scorer.threshold,
         missed_fraud_cost=scorer.meta["cost"]["missed_fraud"],
         false_alarm_cost=scorer.meta["cost"]["false_alarm"],
+        validation=Validation(
+            start=start,
+            end=end - timedelta(days=1),
+            frauds=valid["tp"] + valid["fn"],
+            caught=valid["tp"],
+            alerts=valid["tp"] + valid["fp"],
+        ),
         total=len(scorer.queue),
         alerts=int(scorer.queue["alert"].sum()),
         cards=sorted(scorer.queue["card_id"].unique()),
@@ -174,6 +194,7 @@ def transaction(tx_id: str, request: Request) -> TransactionDetail:
             amount=float(p["amount"]),
             category_name=CATEGORY_NAMES[p["category"]],
             merchant=p["merchant"],
+            alert=scorer.alerts.get(p["tx_id"]),
         )
         for _, p in past.iterrows()
     ]
