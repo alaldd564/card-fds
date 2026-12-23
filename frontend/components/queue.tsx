@@ -3,7 +3,7 @@
 import { type KeyboardEvent, useState } from "react";
 
 import { getTransactions, type Meta, type Transaction } from "@/lib/api";
-import { formatMoney, formatRisk, formatTime } from "@/lib/format";
+import { formatClock, formatDay, formatMoney, formatRisk, logitPosition } from "@/lib/format";
 import { useResource } from "@/lib/use-resource";
 
 import { Failure } from "./failure";
@@ -138,15 +138,18 @@ function Rows({ filters, selected, onOpen }: { filters: Filters } & Omit<Props, 
               aria-current={tx.tx_id === selected ? "true" : undefined}
               onClick={() => onOpen(tx.tx_id)}
             >
-              <span className="when">{formatTime(tx.ts)}</span>
+              <span className="day">{formatDay(tx.ts)}</span>
+              <span className="clock">{formatClock(tx.ts)}</span>
+              <span className="where">
+                {tx.merchant} <span className="note">{tx.category_name}</span>
+              </span>
               <span className="amount">{formatMoney(tx.amount)}</span>
-              <span className="where">{tx.merchant}</span>
-              <span className={tx.alert ? "risk alert" : "risk"}>
+              <span
+                className={tx.alert ? "risk alert" : "risk"}
+                style={{ backgroundSize: `${logitPosition(tx.score)}% 100%` }}
+              >
                 {tx.alert && <span className="hidden">경보, </span>}
                 {formatRisk(tx.score)}
-              </span>
-              <span className="what">
-                {tx.category_name}, 카드 {tx.card_id}
               </span>
             </button>
           </li>
@@ -166,7 +169,7 @@ function RowsSkeleton() {
   return (
     <div className="scroll" role="status">
       <span className="hidden">거래를 불러오는 중입니다.</span>
-      {Array.from({ length: 9 }, (_, i) => (
+      {Array.from({ length: 16 }, (_, i) => (
         <div key={i} className="row ghost" aria-hidden="true" />
       ))}
     </div>

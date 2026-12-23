@@ -1,12 +1,16 @@
 "use client";
 
-import { getDetail } from "@/lib/api";
-import { formatMoney, formatTime } from "@/lib/format";
+import { useState } from "react";
+
+import { getDetail, type HistoryItem } from "@/lib/api";
+import { formatClock, formatDay, formatMoney, formatTime } from "@/lib/format";
 import { useResource } from "@/lib/use-resource";
 
 import { Failure } from "./failure";
-import { HistoryPlot } from "./history-plot";
+import { MonthMap } from "./month-map";
 import { Reasons, Verdict } from "./verdict";
+
+const SHOWN = 6;
 
 export function TransactionView({ id }: { id: string }) {
   const { data: tx, error, retry } = useResource(id, (signal) => getDetail(id, signal));
@@ -15,10 +19,10 @@ export function TransactionView({ id }: { id: string }) {
   if (!tx) return <p role="status">거래를 불러오는 중입니다.</p>;
 
   return (
-    <article className="detail">
-      <header>
+    <article>
+      <header className="facts">
         <div>
-          <h2 className="figure">{formatMoney(tx.amount)}</h2>
+          <h2>{formatMoney(tx.amount)}</h2>
           <p className="merchant">{tx.merchant}</p>
           <p className="note">
             {formatTime(tx.ts)}, {tx.category_name}, 카드 {tx.card_id}
@@ -26,44 +30,53 @@ export function TransactionView({ id }: { id: string }) {
         </div>
         <Verdict result={tx} />
       </header>
-
-      <Reasons reasons={tx.reasons} alert={tx.alert} />
-
-      <section>
-        <h3>이 카드의 직전 30일</h3>
-        {tx.history.length === 0 ? (
-          <p>직전 30일 동안 거래가 없습니다. 비교할 평소 금액이 없는 카드입니다.</p>
-        ) : (
-          <>
-            <HistoryPlot current={tx} history={tx.history} />
-            <details>
-              <summary>거래 {tx.history.length}건을 표로 보기</summary>
-              <div className="table">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">시각</th>
-                      <th scope="col">가맹점</th>
-                      <th scope="col">업종</th>
-                      <th scope="col">금액</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {tx.history.map((item) => (
-                      <tr key={item.tx_id}>
-                        <td>{formatTime(item.ts)}</td>
-                        <td>{item.merchant}</td>
-                        <td>{item.category_name}</td>
-                        <td>{formatMoney(item.amount)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </details>
-          </>
-        )}
-      </section>
+      <MonthMap current={tx} history={tx.history} />
+      <div className="columns">
+        <Reasons reasons={tx.reasons} alert={tx.alert} />
+        <History items={tx.history} />
+      </div>
     </article>
+  );
+}
+
+function History({ items }: { items: HistoryItem[] }) {
+  const [all, setAll] = useState(false);
+  return (
+    <section>
+      <h3>바로 앞 거래</h3>
+      {items.length === 0 ? (
+        <p>직전 30일 동안 거래가 없습니다. 평소와 비교할 수 없는 카드입니다.</p>
+      ) : (
+        <>
+          <table>
+            <thead className="hidden">
+              <tr>
+                <th scope="col">날짜</th>
+                <th scope="col">시각</th>
+                <th scope="col">가맹점과 업종</th>
+                <th scope="col">금액</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(all ? items : items.slice(0, SHOWN)).map((item) => (
+                <tr key={item.tx_id}>
+                  <td>{formatDay(item.ts)}</td>
+                  <td>{formatClock(item.ts)}</td>
+                  <td>
+                    {item.merchant} <span className="note">{item.category_name}</span>
+                  </td>
+                  <td>{formatMoney(item.amount)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {items.length > SHOWN && (
+            <button type="button" className="link" onClick={() => setAll(!all)}>
+              {all ? "접기" : `30일 치 ${items.length}건 모두 보기`}
+            </button>
+          )}
+        </>
+      )}
+    </section>
   );
 }
