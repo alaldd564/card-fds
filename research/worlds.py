@@ -42,7 +42,7 @@ REPAIR = """
         GROUP BY ALL
     )
     SELECT t.* REPLACE (
-        t.tx_id || '-repaired' AS tx_id,
+        t.tx_id || '-repaired-' || d.lag AS tx_id,
         t.ts + to_days(CAST(d.lag AS INTEGER)) AS ts
     )
     FROM donors d

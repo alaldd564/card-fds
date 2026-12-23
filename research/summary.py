@@ -19,8 +19,10 @@ METRICS = {
 
 
 def read(kind: str, seeds: range) -> pd.DataFrame:
+    """아직 돌리지 않은 시드는 건너뛴다. 하나도 없으면 빈 표를 돌려준다."""
+    empty = pd.DataFrame(columns=["seed", "features", "model", "train", "test"])
     paths = [STUDY / f"{kind}_{seed}.json" for seed in seeds]
-    return pd.concat([pd.read_json(p) for p in paths if p.exists()], ignore_index=True)
+    return pd.concat([empty, *(pd.read_json(p) for p in paths if p.exists())], ignore_index=True)
 
 
 def interval(values: pd.Series) -> dict:
@@ -66,7 +68,7 @@ def draw(result: dict) -> None:
             ax.plot(r["mean"], i, "o", color="black", ms=6)
         ax.axvline(0, color="#999", lw=1)
         ax.set_title(title, loc="left", fontsize=10)
-        ax.set_xlabel("원본 규칙 시험 − 규칙을 없앤 시험")
+        ax.set_xlabel("규칙 때문에 부풀려진 크기")
         ax.spines[["top", "right", "left"]].set_visible(False)
         ax.tick_params(left=False)
     axes[0].set_yticks(range(len(names)), names.values())
