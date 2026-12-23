@@ -52,8 +52,8 @@
 |----------|-----------|---------|
 | GSD Core 1.10.0 사용 | 원래 GSD는 지원 중단. 최신판은 Node 24가 필요해 Node 22에서 되는 버전으로 고정 | ✓ Good |
 | API와 화면 한 장으로 완성 | 작게 시작해 끝까지 간다 | ✓ Good |
-| 스택: Python, DuckDB(SQL), scikit-learn, LightGBM, FastAPI, Docker, GitHub Actions | 이미 쓰는 도구 위주. DuckDB는 서버 없이 SQL 윈도 함수를 쓸 수 있다 | — Pending |
-| 화면은 FastAPI가 제공하는 HTML 한 장 | 별도 프런트엔드 빌드 없이 컨테이너 하나로 끝난다 | — Pending |
+| 스택: Python, DuckDB(SQL), scikit-learn, LightGBM, FastAPI, Next.js, Docker, GitHub Actions | 이미 쓰는 도구 위주. DuckDB는 서버 없이 SQL 윈도 함수를 쓸 수 있다. 2026-12-23 승인 | ✓ Good |
+| 화면은 Next.js로 만들고 완성도를 챙긴다 | 사용자 결정(2026-12-23). 별도 단계로 나누고 API와 컨테이너를 따로 둔다. 화면 수는 한 장으로 유지한다 | ✓ Good |
 
 ---
 *Last updated: 2026-12-23 after initialization*
