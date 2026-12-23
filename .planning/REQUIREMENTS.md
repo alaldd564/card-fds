@@ -7,8 +7,8 @@
 
 ### 문제 정의
 
-- [ ] **PROB-01**: 사기를 놓쳤을 때와 오경보가 났을 때의 비용 가정과 근거를 문서에서 확인할 수 있다
-- [ ] **PROB-02**: 혼동행렬을 넣으면 총비용, 정밀도, 재현율, 오경보율이 계산된다
+- [x] **PROB-01**: 사기를 놓쳤을 때와 오경보가 났을 때의 비용 가정과 근거를 문서에서 확인할 수 있다
+- [x] **PROB-02**: 혼동행렬을 넣으면 총비용, 정밀도, 재현율, 오경보율이 계산된다
 
 ### 데이터
 
@@ -73,8 +73,8 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PROB-01 | Phase 1 | Pending |
-| PROB-02 | Phase 1 | Pending |
+| PROB-01 | Phase 1 | Complete |
+| PROB-02 | Phase 1 | Complete |
 | DATA-01 | Phase 2 | Pending |
 | DATA-02 | Phase 2 | Pending |
 | DATA-03 | Phase 2 | Pending |
