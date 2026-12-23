@@ -89,3 +89,21 @@ def test_detail_shows_only_earlier_history_and_no_label(client):
     assert detail["reasons"]
     assert detail["history"] and all(h["ts"] < detail["ts"] for h in detail["history"])
     assert "is_fraud" not in detail
+
+
+def test_history_marks_earlier_alerts_the_same_way_as_the_queue(client):
+    alerts = client.get("/transactions", params={"alert": True, "limit": 200}).json()["items"]
+    ids = {item["tx_id"] for item in alerts}
+    seen = set()
+    for item in alerts:
+        for past in client.get(f"/transactions/{item['tx_id']}").json()["history"]:
+            expected = past["tx_id"] in ids if past["ts"] >= "2025-12-18" else None
+            assert past["alert"] is expected
+            seen.add(past["alert"])
+    assert seen == {True, False, None}
+
+
+def test_meta_reports_validation_results(client):
+    result = client.get("/meta").json()["validation"]
+    assert (result["start"], result["end"]) == ("2025-07-01", "2025-09-30")
+    assert 0 < result["caught"] <= min(result["frauds"], result["alerts"])
