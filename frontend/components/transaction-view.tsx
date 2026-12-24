@@ -59,17 +59,26 @@ function History({ items }: { items: HistoryItem[] }) {
             </thead>
             <tbody>
               {(all ? items : items.slice(0, SHOWN)).map((item) => (
-                <tr key={item.tx_id}>
+                <tr key={item.tx_id} className={item.alert ? "alert" : undefined}>
                   <td>{formatDay(item.ts)}</td>
                   <td>{formatClock(item.ts)}</td>
                   <td>
                     {item.merchant} <span className="note">{item.category_name}</span>
                   </td>
-                  <td>{formatMoney(item.amount)}</td>
+                  <td>
+                    {item.alert && <span className="hidden">경보, </span>}
+                    <span className="sum">{formatMoney(item.amount)}</span>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
+          {items.some((item) => item.alert) && (
+            <p className="note">
+              노란 금액은 그때도 경보가 울린 거래입니다. 12월 18일 전의 거래는 심사 대상이 아니라서
+              표시하지 않습니다.
+            </p>
+          )}
           {items.length > SHOWN && (
             <button type="button" className="link" onClick={() => setAll(!all)}>
               {all ? "접기" : `30일 치 ${items.length}건 모두 보기`}

@@ -488,7 +488,14 @@ button:disabled {
   box-shadow: 0 0 0 1px #fff;
 }
 
-.field .dot.active {
+/* 앞서 경보가 울린 거래 */
+.map .dot.alert {
+  background: var(--mark);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.field .dot.active,
+.field .dot.alert.active {
   background: var(--ink);
 }
 
@@ -497,8 +504,9 @@ button:disabled {
   box-shadow: 0 0 0 2px var(--ink);
 }
 
-.field .dot.now.alert {
+.map .field .dot.now.alert {
   background: var(--mark);
+  box-shadow: 0 0 0 3px var(--ink);
 }
 
 .tip {
@@ -583,6 +591,42 @@ td:last-child {
   padding-right: 0;
   text-align: right;
   white-space: nowrap;
+}
+
+table + .note {
+  margin-top: 0.5rem;
+}
+
+tr.alert .sum {
+  padding: 0 0.25rem;
+  margin-right: -0.25rem;
+  background: var(--mark);
+}
+
+/* 첫 화면: 기준의 성적 */
+
+.record {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.record p {
+  margin-bottom: 0.375rem;
+}
+
+.record .bar {
+  display: flex;
+  gap: 2px;
+  height: 1.5rem;
+}
+
+.record .bar span {
+  background: #e2e2e2;
+}
+
+.record .bar span:first-child {
+  background: var(--ink);
 }
 
 /* 직접 입력 */
