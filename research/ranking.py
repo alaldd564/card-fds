@@ -281,8 +281,8 @@ def lstm(regime: str, source: str, seeds: list[int]) -> None:
             "cpu",
             config,
         )
-        cut = len(rows["original"])
-        parts = {"original": [score[:cut]], "repaired": [score[cut:]]}
+        cuts = np.cumsum([len(rows[w]) for w in WORLDS])[:-1]
+        parts = {w: [part] for w, part in zip(WORLDS, np.split(score, cuts), strict=True)}
         extra = {
             "seconds": time.time() - start,
             "visible_frauds": int(ready.y_fit[train].sum()),
