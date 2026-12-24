@@ -1,6 +1,6 @@
 [project]
 name = "fds"
-version = "0.1.0"
+version = "1.0.0"
 description = "카드 이상거래탐지 사이드 프로젝트"
 requires-python = ">=3.12"
 dependencies = [
