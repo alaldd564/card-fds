@@ -60,6 +60,7 @@ uv run python scripts/compare_baselines.py
 uv run python scripts/compare_model.py
 uv run python scripts/train_final.py
 uv run python scripts/analyze_errors.py
+uv run python scripts/monitor.py
 uv run python scripts/build_demo.py
 ```
 
@@ -98,9 +99,9 @@ Kaggle에 배포된 파일에도 같은 규칙이 있었고, 보정한 시험에
 
 - 합성 데이터다. 실제 거래에서 검증하지 않았다.
 - 데이터 문제를 고친 뒤 테스트를 한 번 더 평가했다. 모델 설정과 피처는 바꾸지 않았다.
-- 거래가 늘어난 12월에는 정밀도가 27.2%로 떨어졌다. 운영하려면 모니터링과 기준값 조정이 필요하다.
+- 거래가 늘어난 12월에는 정밀도가 27.2%로 떨어졌다. [월별 모니터링](reports/monitoring.md)이 입력 변화와 정밀도 하락을 잡아내지만, 저장된 데이터로 돌리는 리포트이고 자동 알림은 없다.
 - 사기 한 건의 손실을 거래 금액과 상관없이 30만 원으로 고정했다.
-- 로그인, 실시간 처리, 모니터링, LLM 설명은 1차 범위에 없다.
+- 로그인, 실시간 처리, LLM 설명은 1차 범위에 없다.
 
 ## 문서
 
