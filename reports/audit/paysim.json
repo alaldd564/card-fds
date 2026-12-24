@@ -1,0 +1,75 @@
+{
+ "dataset": "paysim",
+ "rows": 6362620,
+ "frauds": 8213,
+ "entities": 6353307,
+ "fraud_days": 8213,
+ "compared_days": 18,
+ "days_without_negatives": 18,
+ "negatives": {
+  "ratio": 0.0,
+  "low": 0.0,
+  "high": 0.0,
+  "seen": 0.0,
+  "expected": 4.333333333333333
+ },
+ "all": {
+  "ratio": 4.153846153846154,
+  "low": 2.510200845665962,
+  "high": 12.0,
+  "seen": 18.0,
+  "expected": 4.333333333333333
+ },
+ "before": {
+  "ratio": 0.0,
+  "low": 0.0,
+  "high": 0.0,
+  "seen": 0.0,
+  "expected": 1.0
+ },
+ "offsets": {
+  "-3": {
+   "ratio": null,
+   "low": null,
+   "high": null,
+   "seen": 0.0,
+   "expected": 0.0
+  },
+  "-2": {
+   "ratio": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "seen": 0.0,
+   "expected": 1.5
+  },
+  "-1": {
+   "ratio": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "seen": 0.0,
+   "expected": 2.0
+  },
+  "1": {
+   "ratio": null,
+   "low": null,
+   "high": null,
+   "seen": 0.0,
+   "expected": 0.0
+  },
+  "2": {
+   "ratio": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "seen": 0.0,
+   "expected": 0.3333333333333333
+  },
+  "3": {
+   "ratio": null,
+   "low": null,
+   "high": null,
+   "seen": 0.0,
+   "expected": 0.0
+  }
+ },
+ "verdict": "감사할 수 없음"
+}
