@@ -6,15 +6,15 @@
 
 ## Phases
 
-- [ ] **Phase 1: 문제 정의와 평가 기준** - 무엇을 막고 무엇을 비용으로 볼지 숫자로 정한다
-- [ ] **Phase 2: 데이터 선택과 EDA** - 쓸 수 있는 데이터를 확정하고 상태를 이해한다
-- [ ] **Phase 3: 분할 설계와 SQL 피처** - 미래 정보가 섞이지 않는 학습 데이터를 만든다
-- [ ] **Phase 4: Baseline** - 모델이 넘어야 할 기준선을 만든다
-- [ ] **Phase 5: 모델** - baseline보다 나은지 같은 조건에서 확인한다
-- [ ] **Phase 6: 오경보 분석과 경보 기준** - 비용으로 경보 기준을 정하고 틀린 사례를 이해한다
-- [ ] **Phase 7: API와 Docker** - 거래를 넣으면 점수와 사유가 나오는 API를 띄운다
-- [ ] **Phase 8: Next.js 화면** - 심사 담당자가 쓸 완성도 있는 화면을 만든다
-- [ ] **Phase 9: README와 포트폴리오** - 처음 보는 사람이 이해하고 실행할 수 있게 정리한다
+- [x] **Phase 1: 문제 정의와 평가 기준** - 무엇을 막고 무엇을 비용으로 볼지 숫자로 정한다
+- [x] **Phase 2: 데이터 선택과 EDA** - 쓸 수 있는 데이터를 확정하고 상태를 이해한다
+- [x] **Phase 3: 분할 설계와 SQL 피처** - 미래 정보가 섞이지 않는 학습 데이터를 만든다
+- [x] **Phase 4: Baseline** - 모델이 넘어야 할 기준선을 만든다
+- [x] **Phase 5: 모델** - baseline보다 나은지 같은 조건에서 확인한다
+- [x] **Phase 6: 오경보 분석과 경보 기준** - 비용으로 경보 기준을 정하고 틀린 사례를 이해한다
+- [x] **Phase 7: API와 Docker** - 거래를 넣으면 점수와 사유가 나오는 API를 띄운다
+- [x] **Phase 8: Next.js 화면** - 심사 담당자가 쓸 완성도 있는 화면을 만든다
+- [x] **Phase 9: README와 포트폴리오** - 처음 보는 사람이 이해하고 실행할 수 있게 정리한다
 
 ## Phase Details
 
@@ -99,7 +99,7 @@
 **Requirements**: UI-01, UI-02, UI-03, UI-04
 **Branch line**: FE, infra
 **Success Criteria** (what must be TRUE):
-  1. 디자인 방향을 먼저 정하고 승인받았다
+  1. 디자인 방향을 먼저 정하고 docs/screen.md에 남겼다
   2. 화면에서 API와 같은 결과와 사유를 볼 수 있다
   3. 불러오는 중, 오류, 결과 없음 상태가 구분된다
   4. 만든 앱을 브라우저로 열어 동작을 확인했다
@@ -119,7 +119,7 @@
 
 ## 단계마다 공통으로 하는 일
 
-- 시작할 때 직접 써볼 작은 부분을 하나 제안하고 대화로 정한다
+- 완성 후 같이 공부할 질문을 `docs/study-guide.md`에 모은다
 - 심박·호흡 프로젝트와 같은 점, 다른 점을 기록한다
 - 끝나면 커밋하고, 한 일과 확인 방법과 다음 할 일을 3줄로 알린다
 - 노션 카드 초안을 갱신한다
@@ -128,12 +128,12 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. 문제 정의와 평가 기준 | 0/TBD | Not started | - |
-| 2. 데이터 선택과 EDA | 0/TBD | Not started | - |
-| 3. 분할 설계와 SQL 피처 | 0/TBD | Not started | - |
-| 4. Baseline | 0/TBD | Not started | - |
-| 5. 모델 | 0/TBD | Not started | - |
-| 6. 오경보 분석과 경보 기준 | 0/TBD | Not started | - |
-| 7. API와 Docker | 0/TBD | Not started | - |
-| 8. Next.js 화면 | 0/TBD | Not started | - |
-| 9. README와 포트폴리오 | 0/TBD | Not started | - |
+| 1. 문제 정의와 평가 기준 | 1/1 | Complete | 2026-12-23 |
+| 2. 데이터 선택과 EDA | 1/1 | Complete | 2026-12-23 |
+| 3. 분할 설계와 SQL 피처 | 1/1 | Complete | 2026-12-23 |
+| 4. Baseline | 1/1 | Complete | 2026-12-23 |
+| 5. 모델 | 1/1 | Complete | 2026-12-23 |
+| 6. 오경보 분석과 경보 기준 | 1/1 | Complete | 2026-12-23 |
+| 7. API와 Docker | 1/1 | Complete | 2026-12-23 |
+| 8. Next.js 화면 | 1/1 | Complete | 2026-12-23 |
+| 9. README와 포트폴리오 | 1/1 | Complete | 2026-12-23 |

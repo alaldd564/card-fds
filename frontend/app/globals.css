@@ -1,0 +1,757 @@
+/* 카드 명세서에서 수상한 줄에 형광펜을 긋는 일을 화면으로 옮겼다. 노란색은 의심에만 쓴다 */
+:root {
+  --ink: #000;
+  --soft: #626262;
+  --line: #d9d9d9;
+  --back: #f1f1f1;
+  --mark: #ffe100;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+body {
+  color: var(--ink);
+  background: #fff;
+  font: 400 0.9375rem/1.5 "Pretendard Variable", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.note {
+  color: var(--soft);
+  font-size: 0.8125rem;
+}
+
+.whole {
+  display: grid;
+  gap: 1rem;
+  max-width: 36rem;
+  padding: 2rem 1.25rem;
+}
+
+/* 버튼과 입력 */
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.button,
+.entry select,
+.entry input {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--back);
+}
+
+.button.primary {
+  background: var(--ink);
+  color: #fff;
+}
+
+.button.primary:hover:not(:disabled) {
+  background: #333;
+}
+
+.link {
+  min-height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.failure {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--back);
+}
+
+/* 전체 배치 */
+
+.desk {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(24rem, 30rem) minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.masthead {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.masthead p {
+  color: #c4c4c4;
+  font-size: 0.8125rem;
+}
+
+.masthead .button {
+  flex: none;
+  margin-left: auto;
+  border-color: #fff;
+  background: none;
+}
+
+.masthead .button:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.masthead :focus-visible {
+  outline-color: var(--mark);
+}
+
+/* 거래 목록: 한 줄에 한 건 */
+
+.queue {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--back);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem 1rem;
+}
+
+.filters select {
+  min-height: 2.25rem;
+  border: 0;
+  background: none;
+}
+
+.switch {
+  display: flex;
+  gap: 1rem;
+  margin-right: auto;
+  border: 0;
+}
+
+.switch label {
+  position: relative;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.switch span {
+  color: var(--soft);
+}
+
+.switch input:checked + span {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.switch input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2.75rem 2.75rem minmax(0, 1fr) auto 5.25rem;
+  align-items: center;
+  gap: 0 0.5rem;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.row:hover {
+  background: #e4e4e4;
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+.row[aria-current] {
+  background: #fff;
+  font-weight: 700;
+}
+
+.row .day,
+.row .clock {
+  color: var(--soft);
+}
+
+.row .where {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row .amount {
+  text-align: right;
+}
+
+.row .risk {
+  padding: 0 0.375rem;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+}
+
+/* 확률만큼 형광펜을 긋는다 */
+.risk.alert {
+  background: linear-gradient(var(--mark), var(--mark)) right / 0 100% no-repeat;
+}
+
+.row.ghost {
+  background: linear-gradient(var(--line), var(--line)) 1rem 50% / 60% 0.625rem no-repeat;
+}
+
+.empty {
+  padding: 1rem;
+}
+
+.more {
+  display: block;
+  margin: 0.75rem 1rem 1.25rem;
+}
+
+/* 거래 상세 */
+
+.sheet {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.5rem 2rem 3rem;
+}
+
+/* 휴대폰에서 상세를 열 때 초점을 받는 영역이다 */
+.sheet:focus {
+  outline: none;
+}
+
+.sheet > article {
+  max-width: 72rem;
+}
+
+.back {
+  display: none;
+}
+
+.blank {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 32rem;
+}
+
+.blank h2 {
+  font-size: 1.25rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 30rem);
+  align-items: end;
+  gap: 1.5rem 3rem;
+}
+
+.merchant {
+  margin-top: 0.25rem;
+}
+
+.lead {
+  max-width: 34rem;
+  margin-top: 0.5rem;
+}
+
+.marked {
+  padding: 0 0.375rem;
+  background: var(--mark);
+}
+
+/* 확률 눈금 */
+
+.scale {
+  position: relative;
+  height: 0.75rem;
+  margin: 1.375rem 0 1.375rem;
+  background: #e2e2e2;
+}
+
+.scale > span {
+  position: absolute;
+}
+
+.scale .over {
+  top: 0;
+  bottom: 0;
+  background: var(--mark);
+}
+
+.scale .tick,
+.scale .limit {
+  color: var(--soft);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.scale .tick {
+  top: 1rem;
+}
+
+.scale .limit {
+  bottom: 0.875rem;
+  color: var(--ink);
+}
+
+.scale .needle {
+  top: -0.25rem;
+  bottom: -0.25rem;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--ink);
+}
+
+/* 한 달 지도: 가로는 날짜, 세로는 시각, 넓이는 금액 */
+
+.map {
+  /* 1,000달러 거래의 지름 */
+  --dot: 36px;
+
+  margin-top: 2rem;
+}
+
+.map figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.25rem;
+  color: var(--soft);
+  font-size: 0.8125rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.frame {
+  margin: 1rem 0 0 2.5rem;
+}
+
+.field {
+  position: relative;
+  height: clamp(16rem, 40vh, 24rem);
+  touch-action: pan-y;
+}
+
+.field > span {
+  position: absolute;
+}
+
+.hour {
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--line);
+}
+
+.hour span {
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  transform: translateY(-50%);
+  color: var(--soft);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.guide {
+  background: var(--ink);
+}
+
+.guide.across {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.guide.down {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.dot {
+  border-radius: 50%;
+  background: #8c8c8c;
+}
+
+.field .dot {
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px #fff;
+}
+
+/* 앞서 경보가 울린 거래 */
+.map .dot.alert {
+  background: var(--mark);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.field .dot.active,
+.field .dot.alert.active {
+  background: var(--ink);
+}
+
+.field .dot.now {
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.map .field .dot.now.alert {
+  background: var(--mark);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.tip {
+  z-index: 1;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.375rem 0.625rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.8125rem;
+  pointer-events: none;
+  transform: translate(1.5rem, -50%);
+}
+
+.tip[data-side="left"] {
+  transform: translate(calc(-100% - 1.5rem), -50%);
+}
+
+.days {
+  position: relative;
+  height: 1.5rem;
+  /* 자정 무렵의 큰 점이 날짜를 가리지 않는 거리 */
+  margin-top: calc(var(--dot) * 0.6);
+  color: var(--soft);
+  font-size: 0.75rem;
+}
+
+.days span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.days span:last-child {
+  right: 0;
+  left: auto !important;
+  transform: none;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 2rem 3rem;
+  margin-top: 1.5rem;
+}
+
+.reasons {
+  margin: 0.5rem 0;
+}
+
+.reasons li {
+  margin-bottom: 0.25rem;
+  padding: 0.25rem 0.375rem;
+  background: linear-gradient(#e2e2e2, #e2e2e2) left / 0 100% no-repeat;
+}
+
+.reasons.alert li {
+  background-image: linear-gradient(var(--mark), var(--mark));
+}
+
+table {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 0.25rem 0.75rem 0.25rem 0;
+  vertical-align: top;
+}
+
+td:first-child,
+td:nth-child(2) {
+  width: 3.25rem;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+td:last-child {
+  padding-right: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+table + .note {
+  margin-top: 0.5rem;
+}
+
+tr.alert .sum {
+  padding: 0 0.25rem;
+  margin-right: -0.25rem;
+  background: var(--mark);
+}
+
+/* 첫 화면: 기준의 성적 */
+
+.record {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.record p {
+  margin-bottom: 0.375rem;
+}
+
+.record .bar {
+  display: flex;
+  gap: 2px;
+  height: 1.5rem;
+}
+
+.record .bar span {
+  background: #e2e2e2;
+}
+
+.record .bar span:first-child {
+  background: var(--ink);
+}
+
+/* 직접 입력 */
+
+.entry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 14rem));
+  gap: 0.75rem 1rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.entry label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.entry select,
+.entry input {
+  width: 100%;
+}
+
+.entry .button {
+  justify-self: start;
+}
+
+.result {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 30rem;
+}
+
+/* 휴대폰: 목록과 상세를 한 번에 하나씩 */
+
+@media (max-width: 899px) {
+  .desk {
+    display: block;
+    height: auto;
+  }
+
+  .masthead {
+    flex-wrap: wrap;
+  }
+
+  .masthead p {
+    order: 1;
+    width: 100%;
+  }
+
+  .queue,
+  .sheet {
+    min-height: 100dvh;
+  }
+
+  .filters {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--back);
+  }
+
+  /* 두 줄로 접는다 */
+  .row {
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    padding-block: 0.5rem;
+  }
+
+  .row .day {
+    grid-area: 1 / 1;
+  }
+
+  .row .clock {
+    grid-area: 2 / 1;
+  }
+
+  .row .where {
+    grid-area: 1 / 2 / 3 / 3;
+    white-space: normal;
+  }
+
+  .row .where .note {
+    display: block;
+  }
+
+  .row .amount {
+    grid-area: 1 / 3;
+  }
+
+  .row .risk {
+    grid-area: 2 / 3;
+    min-width: 5.25rem;
+  }
+
+  .sheet {
+    display: none;
+    padding: 0.5rem 1rem 2rem;
+  }
+
+  .desk[data-open="true"] .queue,
+  .desk[data-open="true"] .masthead {
+    display: none;
+  }
+
+  .desk[data-open="true"] .sheet {
+    display: block;
+  }
+
+  .back {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .map {
+    --dot: 24px;
+  }
+
+  .days span:nth-last-child(2) {
+    display: none;
+  }
+
+  .facts,
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

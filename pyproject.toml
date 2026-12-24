@@ -1,0 +1,40 @@
+[project]
+name = "fds"
+version = "1.0.0"
+description = "카드 이상거래탐지 사이드 프로젝트"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=1.1",
+    "fastapi>=0.115",
+    "lightgbm>=4.5",
+    "numpy>=2",
+    "pandas>=2.2",
+    "pyarrow>=18",
+    "scikit-learn>=1.5",
+    "uvicorn>=0.32",
+]
+
+[dependency-groups]
+dev = ["httpx>=0.27", "pytest>=8", "ruff>=0.8"]
+data = ["faker==13.12.0"]
+report = ["matplotlib>=3.9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fds"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["research"]
+
+[tool.uv]
+default-groups = ["dev", "data", "report"]
