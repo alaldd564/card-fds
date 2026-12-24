@@ -48,10 +48,10 @@ def fetch_generator() -> None:
     subprocess.run(["git", "-C", str(GENERATOR), "checkout", "-q", "-f", COMMIT], check=True)
     for name, before, after in FIXES:
         target = GENERATOR / name
-        code = target.read_text()
+        code = target.read_text(encoding="utf-8")
         if code.count(before) != 1:
             raise RuntimeError(f"고칠 코드를 찾지 못했습니다: {before}")
-        target.write_text(code.replace(before, after))
+        target.write_text(code.replace(before, after), encoding="utf-8")
 
 
 def _seed_everything(seed: int) -> None:
@@ -91,7 +91,9 @@ def main() -> None:
     out = args.out.resolve()
 
     os.environ["TZ"] = "UTC"
-    time.tzset()
+    # Windows에는 tzset이 없다. 시간대는 우리가 쓰지 않는 unix_time 열에만 영향을 준다
+    if hasattr(time, "tzset"):
+        time.tzset()
     fetch_generator()
     out.mkdir(parents=True, exist_ok=True)
     # 생성기가 상대 경로로 파일을 읽으므로 그 폴더에서 실행한다
