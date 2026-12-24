@@ -54,7 +54,7 @@ def paysim(folder: Path) -> pd.DataFrame:
 
 def banksim(folder: Path) -> pd.DataFrame:
     clock = "TIMESTAMP '2020-01-01' + to_days(CAST(step AS INTEGER))"
-    return read(next(folder.glob("bs*.csv")), "customer", clock, "fraud")
+    return read(next(folder.glob("bs1*.csv")), "customer", clock, "fraud")
 
 
 def ibm_ccf(folder: Path) -> pd.DataFrame:
@@ -68,6 +68,12 @@ def ibm_aml(folder: Path) -> pd.DataFrame:
     # Account 열이 둘이라 두 번째 것의 이름이 바뀐다. 보내는 계좌는 첫 번째다
     entity = 'CAST("From Bank" AS VARCHAR) || \'-\' || CAST("Account" AS VARCHAR)'
     return read(folder / "HI-Small_Trans.csv", entity, '"Timestamp"', '"Is Laundering"')
+
+
+def ibm_aml_head(folder: Path) -> pd.DataFrame:
+    # 9월 11일부터는 하루 수백 건도 안 되고 대부분 세탁 거래다
+    df = ibm_aml(folder)
+    return df[df["ts"] < "2022-09-11"]
 
 
 def saml_d(folder: Path) -> pd.DataFrame:
@@ -90,6 +96,7 @@ LOADERS = {
     "banksim": banksim,
     "ibm-ccf": ibm_ccf,
     "ibm-aml-hi-small": ibm_aml,
+    "ibm-aml-hi-small-head": ibm_aml_head,
     "saml-d": saml_d,
     "amaretto": amaretto,
 }

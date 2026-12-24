@@ -10,6 +10,8 @@ DRAWS = 1000
 LAGS = [7 * week for week in (-4, -3, -2, -1, 1, 2, 3, 4)]
 OFFSETS = (-3, -2, -1, 1, 2, 3)
 ERASED_BELOW = 0.5
+# 비교일이 있는 사기 날이 이보다 적으면 남은 날이 전체를 대표하지 못한다
+MIN_COVERAGE = 0.1
 DAY = 86_400
 
 
@@ -53,7 +55,8 @@ def ratio(entity: np.ndarray, seen: np.ndarray, expected: np.ndarray, rng) -> di
 
 def verdict(result: dict) -> str:
     negatives, total, before = result["negatives"], result["all"], result["before"]
-    if negatives["ratio"] is None:
+    covered = result["compared_days"] >= MIN_COVERAGE * result["fraud_days"]
+    if negatives["ratio"] is None or not covered:
         return "감사할 수 없음"
     if before is not None and before["ratio"] is not None and before["high"] < ERASED_BELOW:
         return "지움"

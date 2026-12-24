@@ -71,3 +71,14 @@ def test_single_use_entities_cannot_be_audited():
     df["entity"] = np.arange(len(df))
     df["label"] = (df.index % 50 == 0).astype(int)
     assert audit(df)["verdict"] == "감사할 수 없음"
+
+
+def test_a_few_repeated_entities_do_not_decide():
+    """거의 모든 계정이 한 번만 나오면, 우연히 두 번 나온 몇 계정으로 판정하지 않는다."""
+    single = legit(entities=1, per_day=10)
+    single["entity"] = np.arange(len(single)) + 1000
+    single["label"] = 1
+    base = legit(entities=5)
+    result = audit(pd.concat([single, base[base["day"] != 60], fraud(entities=5)]))
+    assert result["negatives"]["ratio"] == 0
+    assert result["verdict"] == "감사할 수 없음"
