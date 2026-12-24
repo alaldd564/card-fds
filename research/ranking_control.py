@@ -1,9 +1,9 @@
 """보정한 시험이 정답을 대신할 수 있는지, 저자의 LSTM으로 생성기 데이터에서 확인한다.
 
-    python research/ranking_control.py GENERATOR_SEED MODEL_SEED...
+    python research/ranking_control.py GENERATOR_SEED TRAIN_WORLD MODEL_SEED...
     python research/ranking_control.py summary    # reports/study_ranking_control.json
 
-원본 규칙 데이터로 학습한 LSTM을 원본, 규칙 없음(정답), 보정 데이터에서 시험한다.
+한 데이터로 학습한 LSTM을 원본 규칙, 규칙 없음(정답), 보정 데이터에서 시험한다.
 ranking.py prepare를 먼저 실행해 둔다.
 """
 
@@ -55,20 +55,34 @@ def prepare(seed: int) -> None:
         folder = ranking.OUT
         write_features(world, keys, features, features_dir=folder, extra_keys=("reported_at_slow",))
         print(seed, world, len(df), int(df["is_fraud"].sum()), flush=True)
-    for world in WORLDS[1:]:
-        # 학습에 쓰지 않는 데이터는 시험 거래와 그 앞의 거래 10건만 있으면 된다
+
+
+def load(source: str) -> pd.DataFrame:
+    """학습할 데이터만 모두 읽고, 나머지는 시험 거래와 카드마다 그 앞의 거래 10건만 남긴다."""
+    parts = []
+    for world in WORLDS:
         df = pd.read_parquet(ranking.OUT / f"{world}.parquet")
-        test = df["split"] == "test"
-        before = df[~test].groupby("entity_id", observed=True).tail(10).index
-        df[test | df.index.isin(before)].to_parquet(ranking.OUT / f"{world}.parquet")
+        if world != source:
+            test = df["split"] == "test"
+            before = df[~test].groupby("entity_id", observed=True).tail(10).index
+            df = df[test | df.index.isin(before)]
+        df["world"], df["card"] = world, df["entity_id"].astype(str)
+        df["entity_id"] = world + ":" + df["card"]
+        parts.append(df)
+    both = pd.concat(parts, ignore_index=True)
+    for name in ("category", "job", "gender"):
+        both[name] = both[name].astype("string").astype("category")
+    return both
 
 
 def summary() -> None:
     rows = []
-    for path in sorted(HOME.glob("seed_*/lstm_off-*-original.json")):
+    for path in sorted(HOME.glob("seed_*/lstm_off-*.json")):
         ap = {world: values[0] for world, values in json.loads(path.read_text())["ap"].items()}
-        model_seed = int(path.stem.split("-")[1])
-        rows.append({"data": path.parent.name, "model_seed": model_seed, **ap})
+        _, model_seed, source = path.stem.split("-")
+        rows.append(
+            {"data": path.parent.name, "train": source, "model_seed": int(model_seed), **ap}
+        )
     text = json.dumps(rows, ensure_ascii=False, indent=1)
     (REPORTS / "study_ranking_control.json").write_text(text + "\n", encoding="utf-8")
     print(pd.DataFrame(rows).round(4).to_string())
@@ -85,4 +99,5 @@ if __name__ == "__main__":
             prepare(int(sys.argv[1]))
         note = HOME / "benchmark.txt"
         (ranking.OUT / note.name).write_text(note.read_text())
-        ranking.lstm("off", "original", [int(s) for s in sys.argv[2:]])
+        ranking.load = lambda: load(sys.argv[2])
+        ranking.lstm("off", sys.argv[2], [int(s) for s in sys.argv[3:]])
