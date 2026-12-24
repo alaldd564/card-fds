@@ -38,6 +38,9 @@ uv run python research/summary.py
 | `benchmarks.py` | 공개 데이터를 읽어 감사하고 `reports/audit/`에 적는다 |
 | `power.py` | 정상 거래를 일부만 지웠을 때 감사가 찾아내는지 잰다 |
 | `models.py` | 생성기 데이터에서 다섯 모델의 순위를 비교한다. PyTorch와 XGBoost를 따로 설치해야 한다 |
+| `ranking.py` | 기존 논문(Mašková·Šmídl)의 공개 코드로 Kaggle 원본과 보정본에서 여섯 모델을 학습한다. 그 저장소를 따로 받아야 한다 |
+| `ranking_summary.py` | 모델 순위, 이력 피처의 효과, 신고 지연의 효과가 달라졌는지 95% 구간으로 비교한다 |
+| `ranking_control.py` | 규칙 없는 정답 데이터에서 같은 LSTM을 시험해, 보정한 시험이 정답과 같은 말을 하는지 확인한다 |
 | `recency.py` | 최근 거래 수와 직전 거래 후 시간만 쓰는 모델을 시험한다 |
 | `summary.py` | 시드별 결과로 평균과 95% 구간을 구하고 그림을 그린다 |
 

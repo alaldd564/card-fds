@@ -1,0 +1,98 @@
+[
+ {
+  "data": "seed_201",
+  "train": "kept",
+  "model_seed": 0,
+  "original": 0.9781677387873774,
+  "kept": 0.961480899894765,
+  "repaired": 0.9556744977417494
+ },
+ {
+  "data": "seed_201",
+  "train": "original",
+  "model_seed": 0,
+  "original": 0.9822554232748664,
+  "kept": 0.741675794674865,
+  "repaired": 0.7245026131143146
+ },
+ {
+  "data": "seed_201",
+  "train": "repaired",
+  "model_seed": 0,
+  "original": 0.9656895535421137,
+  "kept": 0.8526767451378195,
+  "repaired": 0.9741503412183847
+ },
+ {
+  "data": "seed_201",
+  "train": "kept",
+  "model_seed": 1,
+  "original": 0.9826487184323583,
+  "kept": 0.975655951630847,
+  "repaired": 0.9694771132877751
+ },
+ {
+  "data": "seed_201",
+  "train": "original",
+  "model_seed": 1,
+  "original": 0.987261383451661,
+  "kept": 0.7580503492364875,
+  "repaired": 0.7617540852007216
+ },
+ {
+  "data": "seed_201",
+  "train": "repaired",
+  "model_seed": 1,
+  "original": 0.978833650726613,
+  "kept": 0.8932061692615114,
+  "repaired": 0.9845187192564417
+ },
+ {
+  "data": "seed_202",
+  "train": "kept",
+  "model_seed": 0,
+  "original": 0.9755628179059623,
+  "kept": 0.9603579275739876,
+  "repaired": 0.9577845590185294
+ },
+ {
+  "data": "seed_202",
+  "train": "original",
+  "model_seed": 0,
+  "original": 0.9807481869154999,
+  "kept": 0.7354852622785335,
+  "repaired": 0.7681992741738606
+ },
+ {
+  "data": "seed_202",
+  "train": "repaired",
+  "model_seed": 0,
+  "original": 0.9729939291265746,
+  "kept": 0.8770703870895109,
+  "repaired": 0.9703475395375938
+ },
+ {
+  "data": "seed_202",
+  "train": "kept",
+  "model_seed": 1,
+  "original": 0.9676311905542438,
+  "kept": 0.9507688972192632,
+  "repaired": 0.9455565461962706
+ },
+ {
+  "data": "seed_202",
+  "train": "original",
+  "model_seed": 1,
+  "original": 0.9743478424045131,
+  "kept": 0.7352292962489214,
+  "repaired": 0.7647437173150221
+ },
+ {
+  "data": "seed_202",
+  "train": "repaired",
+  "model_seed": 1,
+  "original": 0.9696674963427762,
+  "kept": 0.8846700011755748,
+  "repaired": 0.9708665539828518
+ }
+]

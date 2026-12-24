@@ -22,6 +22,7 @@ from worlds import FRAUD_DAYS, REPAIR, STUDY
 OUT = STUDY / "ranking"
 WORLDS = ("original", "repaired")
 SEEDS = range(5)
+SHARED = {}
 # 카드의 지난 거래를 쓰지 않는 피처
 NO_HISTORY = [
     *("hour", "minute", "weekday", "day", "month", "is_weekend", "hour_sin", "hour_cos"),
@@ -200,6 +201,20 @@ def network(name: str, x: np.ndarray, codes: np.ndarray, sizes: list[int], y, tr
     return predict
 
 
+def call(seed: int) -> list[np.ndarray]:
+    import torch
+
+    torch.set_num_threads(1)
+    return SHARED["work"](seed)
+
+
+def side_by_side(work, seeds) -> list[list[np.ndarray]]:
+    """작은 신경망은 스레드를 늘리는 것보다 시드를 나란히 돌리는 편이 빠르다. 데이터는 나눠 쓴다."""
+    SHARED["work"] = work
+    with get_context("fork").Pool(4) as pool:
+        return pool.map(call, seeds, chunksize=1)
+
+
 def tabular(names: list[str]) -> None:
     use_benchmark()
     from fraud_benchmark.experiments.features.util import ARTIFACT_PREFIX, feature_columns
@@ -224,17 +239,22 @@ def tabular(names: list[str]) -> None:
             for name in names:
                 if (OUT / f"{name}-{features_name}-{source}.json").exists():
                     continue
-                scores, start = {w: [] for w in WORLDS}, time.time()
-                for seed in SEEDS if name != "logistic" else [0]:
-                    if name in ("mlp", "logistic"):
-                        sizes = encoded.cardinalities
-                        predict = network(name, linear, encoded.categorical, sizes, y, train, seed)
-                    else:
-                        weight = (~y[train]).sum() / y[train].sum()
+                start = time.time()
+                if name in ("mlp", "logistic"):
+                    inputs = (linear, encoded.categorical, encoded.cardinalities, y, train)
+
+                    def work(seed: int, name=name, inputs=inputs) -> list[np.ndarray]:
+                        predict = network(name, *inputs, seed)
+                        return [predict(rows[w]) for w in WORLDS]
+
+                    found = side_by_side(work, SEEDS if name == "mlp" else [0])
+                else:
+                    weight = (~y[train]).sum() / y[train].sum()
+                    found = []
+                    for seed in SEEDS:
                         model = tree_model(name, seed, weight).fit(trees[train], y[train])
-                        predict = lambda r, m=model, t=trees: m.predict_proba(t[r])[:, 1]  # noqa: E731
-                    for world in WORLDS:
-                        scores[world].append(predict(rows[world]))
+                        found.append([model.predict_proba(trees[rows[w]])[:, 1] for w in WORLDS])
+                scores = {w: [part[i] for part in found] for i, w in enumerate(WORLDS)}
                 extra = {"seconds": time.time() - start, "seeds": len(scores["original"])}
                 save(f"{name}-{features_name}-{source}", df, rows, scores, extra)
 
