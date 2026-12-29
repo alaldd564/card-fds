@@ -37,7 +37,7 @@ jobs:
         working-directory: ../class/my-fds
         run: |
           set -e
-          for f in cost count toy ask generate load data check_features baseline train final monitor defect; do echo "== $f"; uv run $f.py; done
+          for f in cost count toy ask prob generate load data check_features baseline train final monitor defect; do echo "== $f"; uv run $f.py; done
       - name: 화면
         shell: bash
         working-directory: ../class/my-fds/web
