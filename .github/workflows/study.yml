@@ -1,0 +1,60 @@
+name: Study
+
+on:
+  push:
+    paths: ["study/**", ".github/workflows/study.yml"]
+
+permissions:
+  contents: read
+
+# 공부하는 사람과 똑같이 빈 폴더에서 시작한다
+jobs:
+  course:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONIOENCODING: utf-8
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 빈 폴더에서 시작
+        shell: bash
+        run: |
+          mkdir ../class && cd ../class
+          uv init my-fds --python 3.13 && cd my-fds
+          uv add duckdb==2.0.1 pandas==3.1.2 pyarrow==27.0.0 scikit-learn==1.10.0 lightgbm==4.7.0 faker==13.12.0 fastapi==0.170.2 uvicorn==0.58.0
+          npx -y create-next-app@16 web --yes --ts --no-tailwind --no-eslint --app --no-src-dir --use-npm --disable-git
+          cp -r "$GITHUB_WORKSPACE"/study/. .
+      - name: 데이터와 모델
+        shell: bash
+        working-directory: ../class/my-fds
+        run: |
+          set -e
+          for f in cost count toy ask prob generate load data check_features baseline train final monitor defect; do echo "== $f"; uv run $f.py; done
+      - name: 화면
+        shell: bash
+        working-directory: ../class/my-fds/web
+        run: npx tsc --noEmit && npm run build
+      - name: API와 화면 연결
+        shell: bash
+        working-directory: ../class/my-fds
+        run: |
+          uv run uvicorn api:app --port 8000 & (cd web && npm start) &
+          curl -s --retry 40 --retry-delay 1 --retry-all-errors http://127.0.0.1:8000/health
+          curl -s --retry 40 --retry-delay 1 --retry-all-errors -f -X POST http://127.0.0.1:3000/score -H 'content-type: application/json' -d '{"card_id":"C0005","ts":"2025-12-30T23:40","amount":980.5,"category":"shopping_net"}' | tee out.json
+          grep -q '"alert":true' out.json
+      - name: Docker
+        if: runner.os == 'Linux'
+        working-directory: ../class/my-fds
+        run: |
+          pkill -f uvicorn; pkill -f next || true
+          docker compose up --build -d
+          curl -s --retry 40 --retry-delay 1 --retry-all-errors -f -X POST http://127.0.0.1:3000/score -H 'content-type: application/json' -d '{"card_id":"C0005","ts":"2025-12-30T23:40","amount":980.5,"category":"shopping_net"}' | tee out.json
+          grep -q '"alert":true' out.json

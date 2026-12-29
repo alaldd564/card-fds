@@ -1,0 +1,6 @@
+.venv
+.git
+generator
+raw
+web
+*.parquet

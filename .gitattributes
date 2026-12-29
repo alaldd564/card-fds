@@ -1,0 +1,2 @@
+# Windows에서 받아도 줄바꿈을 바꾸지 않는다. LightGBM 모델 파일은 줄바꿈이 바뀌면 읽히지 않는다
+* text=auto eol=lf
