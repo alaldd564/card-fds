@@ -28,6 +28,8 @@ packages = ["src/fds"]
 
 [tool.ruff]
 line-length = 100
+# 공부용 코드는 손으로 옮겨 쓰기 쉬운 모양을 유지한다
+extend-exclude = ["study"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
